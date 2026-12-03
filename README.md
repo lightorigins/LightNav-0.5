@@ -331,5 +331,5 @@ Questions, deployment notes and release news — join us on
 [Discord](https://discord.gg/zwZuD9JG), or scan to join the WeChat group:
 
 <div align="center">
-  <img src="docs/assets/wechat_group.jpg" alt="WeChat QR code for the LightOrigins discussion group" width="280"/>
+  <img src="docs/assets/wechat_group_6.jpg" alt="WeChat QR code for LightOrigins discussion group 6" width="280"/>
 </div>
