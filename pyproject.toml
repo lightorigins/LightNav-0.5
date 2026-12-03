@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lightnav"
+version = "0.5.0"
+description = "Standalone inference for LightNav trajectory-token vision-language navigation checkpoints"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # transformers is pinned exactly: the data processor subclasses its Qwen3-VL processor
+    # and the vLLM embedding patch targets its Qwen3-VL / Qwen3.5 internals.
+    "torch>=2.10",
+    "torchvision>=0.25",
+    "transformers==5.9.0",
+    "tokenizers>=0.22,<0.23",
+    "safetensors>=0.7",
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "websockets>=12.0",
+]
+
+[project.scripts]
+lightnav-predict = "lightnav.cli.predict:main"
+lightnav-serve = "lightnav.serving.ws_server:main"
+lightnav-ws-client = "lightnav.cli.ws_client:main"
+lightnav-eval-habitat = "lightnav.cli.eval_habitat:main"
+lightnav-eval-merge = "lightnav.cli.eval_merge:main"
+
+[project.optional-dependencies]
+# In-process vLLM backend (`--backend vllm_local`). inference/vllm_utils.py binds vLLM 0.19.x
+# private APIs, so the pin is exact; a runtime guard fails loudly on any other version.
+# nvidia-cutlass-dsl must be pinned here: vLLM only asks for a pre-release floor, and newer
+# dev builds drop a symbol its flash-attn path imports, which kills the engine at startup.
+vllm = ["vllm==0.19.1", "nvidia-cutlass-dsl==4.5.2"]
+# FlashAttention-2 for the HF backend (falls back to sdpa when absent).
+flash = ["flash-attn>=2.7"]
+# mp4 / frame-directory decoding for lightnav-predict and lightnav-ws-client.
+video = ["opencv-python-headless>=4.10"]
+# Habitat evaluation client (talks to the env server over ZMQ). habitat-sim / habitat-lab
+# live in a separate conda env; see habitat_server/.
+habitat = ["pyzmq>=25"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]   # pyflakes + pycodestyle + isort
+ignore = ["E501"]          # line length is advisory; the 100-col limit is not enforced
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a real GPU / torch CUDA / model weights (deselected on CPU with -m 'not gpu')",
+    "video: needs ffmpeg/imageio video dependencies",
+]

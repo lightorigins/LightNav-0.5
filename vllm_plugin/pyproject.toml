@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vllm-lightnav"
+version = "0.1.0"
+description = "vLLM plugin for LightNav vision-language navigation models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["vllm==0.34.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."vllm.general_plugins"]
+lightnav = "vllm_lightnav:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vllm_lightnav*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# zip() over per-segment lists of equal length by construction.
+ignore = ["B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vllm_lightnav"]
+section-order = ["future", "standard-library", "third-party", "vllm", "first-party", "local-folder"]
+
+[tool.ruff.lint.isort.sections]
+vllm = ["vllm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

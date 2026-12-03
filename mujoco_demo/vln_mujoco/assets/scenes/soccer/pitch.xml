@@ -1,0 +1,98 @@
+<mujoco model="mini_soccer">
+  <compiler angle="degree"/>
+  <statistic center="0 0 0.12" extent="2.5"/>
+  <visual>
+    <headlight ambient=".40 .43 .47" diffuse=".24 .24 .24" specular=".08 .08 .08"/>
+    <!-- At this extent, 22.5 mm clears the head camera housing. -->
+    <map znear=".009" shadowscale="0.7"/>
+    <quality shadowsize="2048" offsamples="4"/>
+  </visual>
+  <custom>
+    <text name="filament.shadows.type" data="vsm"/>
+    <numeric name="filament.shadows.map_size" data="2048"/>
+    <numeric name="filament.fallback.environment_light_intensity" data="14000"/>
+    <numeric name="filament.fallback.scene_light_intensity" data="84000"/>
+    <text name="filament.cg.tone_mapping" data="aces"/>
+    <numeric name="filament.cg.saturation" data=".91"/>
+    <numeric name="filament.cg.exposure" data=".18"/>
+    <numeric name="filament.fog.enabled" data="1"/>
+    <numeric name="filament.fog.color" data=".13 .19 .24"/>
+    <numeric name="filament.fog.distance" data="1.2"/>
+    <numeric name="filament.fog.density" data=".13"/>
+    <numeric name="filament.fog.maximum_opacity" data=".32"/>
+    <text name="filament.ao.quality" data="high"/>
+  </custom>
+  <asset>
+    <material name="grass" roughness=".96" metallic="0"/>
+    <material name="paint" roughness=".90" metallic="0"/>
+    <material name="ivory_leather" roughness=".52" metallic="0"/>
+    <material name="dark_leather" roughness=".40" metallic="0"/>
+    <material name="enamel" roughness=".34" metallic=".18"/>
+    <material name="lamp" rgba="1 .84 .63 1" emission=".92" roughness=".45"/>
+    <mesh name="pennant" vertex="0 0 0  .085 .011 -.005  0 0 -.053  .002 .003 -.025"/>
+  </asset>
+  <default>
+    <default class="frame">
+      <geom type="capsule" size=".009" rgba=".90 .92 .90 1" material="enamel"/>
+    </default>
+    <default class="net_stop">
+      <geom type="box" rgba="0 0 0 0"/>
+    </default>
+    <default class="board">
+      <geom type="box" rgba=".065 .19 .22 1"/>
+    </default>
+  </default>
+  <worldbody>
+    <light directional="true" pos="1.8 2.4 3.2" dir="-.55 -.73 -1" diffuse=".99 .90 .77" specular=".8 .77 .72" bulbradius=".17"/>
+    <light type="spot" pos="-1.4 -1.4 1.8" dir=".75 .7 -1" cutoff="66"
+           diffuse=".56 .67 .86" specular=".68 .78 .94" castshadow="false"/>
+    <geom name="surround" type="plane" size="24 24 .1" pos="0 0 -.016" rgba=".31 .39 .36 1"/>
+    <geom name="pitch" type="plane" size="2.25 1.5 .05" rgba="0 0 0 0"/>
+    <camera name="overview" pos=".90 -4.35 4.75" xyaxes=".980 .203 0 -.148 .716 .682" fovy="48"/>
+    <replicate count="2" euler="0 0 180">
+      <body name="goal" pos="1.8 0 0">
+        <geom class="frame" fromto="0 -.72 0 0 -.72 .64"/>
+        <geom class="frame" fromto="0 .72 0 0 .72 .64"/>
+        <geom class="frame" fromto="0 -.72 .64 0 .72 .64"/>
+        <geom class="frame" size=".005" fromto=".4 -.72 .64 .4 .72 .64"/>
+        <geom class="frame" size=".005" fromto=".4 -.72 0 .4 -.72 .64"/>
+        <geom class="frame" size=".005" fromto=".4 .72 0 .4 .72 .64"/>
+        <geom class="frame" size=".005" fromto="0 -.72 .64 .4 -.72 .64"/>
+        <geom class="frame" size=".005" fromto="0 .72 .64 .4 .72 .64"/>
+        <geom class="net_stop" pos=".4 0 .32" size=".002 .72 .32"/>
+        <geom class="net_stop" pos=".2 -.72 .32" size=".20 .002 .32"/>
+        <geom class="net_stop" pos=".2 .72 .32" size=".20 .002 .32"/>
+        <geom class="net_stop" pos=".2 0 .64" size=".20 .72 .002"/>
+      </body>
+      <geom class="board" pos="2.23 0 .075" size=".02 1.50 .075"/>
+      <geom class="board" pos="0 1.48 .075" size="2.23 .02 .075"/>
+      <geom type="box" pos="0 1.48 .15" size="2.24 .022 .005" rgba=".94 .79 .41 1"/>
+      <geom type="box" pos="2.23 0 .15" size=".022 1.5 .005" rgba=".94 .79 .41 1"/>
+      <replicate count="2" offset="0 2.4 0">
+        <body pos="1.8 -1.2 0">
+          <geom class="frame" size=".004" fromto="0 0 0 0 0 .18"/>
+          <geom type="mesh" mesh="pennant" pos="0 0 .18" rgba="1 .43 .06 1" contype="0" conaffinity="0"/>
+        </body>
+      </replicate>
+      <!-- Team dugout outside the touchline. -->
+      <body pos="0 1.72 .02">
+        <geom type="box" pos="0 0 .008" size=".57 .16 .015" rgba=".39 .42 .39 1"/>
+        <geom type="box" pos="0 .04 .27" size=".57 .148 .012" euler="5 0 0" rgba=".10 .24 .25 1"/>
+        <geom type="box" pos="0 .144 .14" size=".54 .007 .12" rgba=".38 .57 .58 .42"/>
+        <replicate count="2" offset="1.08 0 0">
+          <geom class="frame" size=".006" fromto="-.54 .14 .02 -.54 .14 .286"/>
+          <geom class="frame" size=".006" fromto="-.54 -.07 .02 -.54 -.07 .262"/>
+        </replicate>
+        <replicate count="7" offset=".147 0 0">
+          <geom type="box" pos="-.441 0 .068" size=".060 .050 .012" rgba=".11 .37 .40 1"/>
+          <geom type="box" pos="-.441 .052 .105" size=".060 .008 .045" euler="-8 0 0" rgba=".14 .43 .45 1"/>
+        </replicate>
+      </body>
+    </replicate>
+    <body name="football" pos="0 0 .05">
+      <freejoint name="football_free"/>
+      <geom name="football" type="sphere" size=".05" mass=".03" rgba="0 0 0 0"
+            condim="6" friction=".4 .01 .00265" solref=".03 .4"/>
+    </body>
+  </worldbody>
+</mujoco>
