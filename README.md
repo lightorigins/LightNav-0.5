@@ -328,8 +328,8 @@ not redistributed here.
 ## 💬 Community
 
 Questions, deployment notes and release news — join us on
-[Discord](https://discord.gg/zwZuD9JG), or scan to join the WeChat group:
+[Discord](https://discord.gg/zwZuD9JG), or add our official WeChat account `LightOrigins` to contact the team:
 
 <div align="center">
-  <img src="docs/assets/wechat_group_6.jpg" alt="WeChat QR code for LightOrigins discussion group 6" width="280"/>
+  <img src="docs/assets/wechat_official_contact.jpg" alt="Add LightOrigins on WeChat to contact the team" width="280"/>
 </div>
