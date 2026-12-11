@@ -18,7 +18,7 @@ check:
 		uvx ruff check .; \
 	else \
 		echo "check: ruff not installed - falling back to python syntax compile"; \
-		$(PYTHON) -m compileall -q src scripts tests habitat_server evt_bench; \
+		$(PYTHON) -m compileall -q src scripts tests habitat_server evt_bench indooruav; \
 	fi
 
 lint: check
