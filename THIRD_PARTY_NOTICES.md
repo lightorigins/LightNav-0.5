@@ -99,6 +99,16 @@ The files under `evt_bench/` are integration glue for that benchmark:
 Please observe the NonCommercial and ShareAlike terms of CC BY-NC-SA 4.0 when using
 EVT-Bench or results derived from it. See `docs/EVAL_EVT_BENCH.md`.
 
+### IndoorUAV / IndoorUAV-Agent
+
+**IndoorUAV** (Liu et al., AAAI 2026; dataset on ModelScope `valyentine/Indoor_UAV`, evaluation
+code at https://github.com/valyentinee/IndoorUAV-Agent) is **not** redistributed in this
+repository. Its dataset card states Apache-2.0; its scenes come from HM3D, Matterport3D,
+Gibson and Replica under their own terms. The files under `indooruav/` are original code that
+follows the evaluation rules of IndoorUAV-Agent's online VLN evaluation
+(`online_eval/vln_eval/`) and its metric script (`eval_metric/vln_metric.py`), so that its
+scores can be compared with the published ones. See `docs/EVAL_INDOORUAV.md`.
+
 ### Downloadable robot models and walking policies
 
 The MuJoCo asset installer obtains MicroDuck from Pollen Robotics, G1 from Unitree Robotics and Go2 from btx0424/unitree-deploy. The meshes and policies remain separate downloads. See the [demo notices](mujoco_demo/THIRD_PARTY_NOTICES.md) for the licences, pinned sources and rights holders.

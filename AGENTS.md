@@ -1,7 +1,7 @@
 # Working on LightNav-0.5
 
 - `src/lightnav/` contains checkpoint configuration, camera and embodiment handling, inference, CLIs and the WebSocket service. Keep the root Python 3.11 environment separate from the simulator and Habitat environments.
-- `habitat_server/` and `evt_bench/` contain their respective evaluation integrations. Deployment, supported tasks, and server message formats are documented under [docs](docs).
+- `habitat_server/`, `evt_bench/` and `indooruav/` contain their respective evaluation integrations. Deployment, supported tasks, and server message formats are documented under [docs](docs).
 - `mujoco_demo/` is a standalone uv project. Run it from this checkout. See its [README](mujoco_demo/README.md) and [AGENTS.md](mujoco_demo/AGENTS.md) for the scene matrix, asset preparation and test commands.
 - Run `make check` for static checks. After installing the root package with the test extra, run `make test` for the CPU inference suite. GPU inference tests require a compatible checkpoint and GPU.
 - For changes to the inference protocol, update [docs/PROTOCOL.md](docs/PROTOCOL.md) and exercise both the server and its clients. Preserve the episode reset, frame sequence, action and STOP semantics.

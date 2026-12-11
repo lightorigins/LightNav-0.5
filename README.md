@@ -280,7 +280,9 @@ MODEL_PATH=checkpoints/LightNav-0.5 BENCH=ovon CAMERA=panorama bash scripts/eval
 ```
 
 [docs/EVAL_HABITAT.md](docs/EVAL_HABITAT.md) has the protocol of every benchmark;
-[docs/EVAL_EVT_BENCH.md](docs/EVAL_EVT_BENCH.md) covers tracking.
+[docs/EVAL_EVT_BENCH.md](docs/EVAL_EVT_BENCH.md) covers tracking, and
+[docs/EVAL_INDOORUAV.md](docs/EVAL_INDOORUAV.md) the zero-shot drone evaluation on
+IndoorUAV-VLN (the ground model flown at a fixed altitude).
 
 ## 📚 Documentation
 
