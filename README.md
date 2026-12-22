@@ -207,6 +207,32 @@ lightnav-ws-client --server ws://localhost:8050 --video clip.mp4 --fps 10 \
     --instruction "Walk past the kitchen, turn right into the living room and stop by the red chair."
 ```
 
+## 📡 Communication Protocol
+
+Include `instruction` in the `data` object of every [WebSocket](docs/PROTOCOL.md) `next`
+request. Keep the text unchanged for instruction following and tracking. For PointNav,
+**update the coordinates in `instruction` before every request**.
+
+| Instruction type | Instruction format | Example `data` excerpt |
+|---|---|---|
+| Instruction following | Describe the route or destination in plain language. | `{"instruction": "Walk down the hallway and stop at the red door."}` |
+| PointNav | Use the prompt `Go to the point [x, y, z].` where `[x, y, z]` is the 3D position of the goal relative to the robot in the current frame. | `{"instruction": "Go to the point [2.00, 0.00, 0.00]."}` |
+| Tracking | Describe the person to follow using visible features. | `{"instruction": "Follow the person in the red jacket."}` |
+
+The WebSocket server supports two tasks. Use `lightnav-serve --task vlnce` for
+both **instruction following** and **PointNav**, and `--task tracking` for **tracking**.
+
+The [hosted HTTP API](https://platform-docs.lightorigins.cn/zh-cn/models/navigation/schema/)
+uses `"task": "vln"` (default) or `"task": "tracking"` and requires the same
+`instruction` throughout an episode.
+
+For **PointNav**, keep the goal fixed in the odometry frame. Use the robot's odometry
+at image capture time to transform the goal into the robot's current base frame.
+Express the coordinates in metres (x forward, y left, z up) and round to two decimal places.
+For example, if the robot moves 0.50 m straight ahead from the pose in the table,
+the next request sends
+`{"instruction": "Go to the point [1.50, 0.00, 0.00]."}`.
+
 ## MuJoCo browser demo
 
 Drive MicroDuck on a procedural soccer pitch, or switch between TurtleBot (default), Unitree G1
